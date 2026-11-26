@@ -120,7 +120,13 @@ const friendData: FriendItem[] = [
     link: 'https://www.wutongyu.site/',
     desc: '关于我的代码和生活',
     avatar: 'https://www.wutongyu.site/avatar.webp'
-  }
+  },
+  {
+    name: '黯梦萦辰',
+    link: 'https://blog.tinyume.com/',
+    avatar: 'https://avatar.tinyume.com/me/1f332bb36f390f81d4d3287440e56842-256.webp',
+    desc: 'Stay cool. Stay pythonic.',
+  },
 ];
 
 export default friendData;
