@@ -127,6 +127,12 @@ const friendData: FriendItem[] = [
     avatar: 'https://avatar.tinyume.com/me/1f332bb36f390f81d4d3287440e56842-256.webp',
     desc: 'Stay cool. Stay pythonic.',
   },
+  {
+    name: 'Nemo',
+    link: 'https://nemo.cool/',
+    desc: '还没想好',
+    avatar: 'https://image.nemo.cool/i/6e904aa0bf5c.webp'
+  }
 ];
 
 export default friendData;
