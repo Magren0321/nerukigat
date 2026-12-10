@@ -1,3 +1,4 @@
+import { BranchTexture } from '@/components/layout/BranchTexture';
 import { Header } from '@/components/layout/header/Header';
 import { Analytics } from '@vercel/analytics/react';
 import { Agentation } from 'agentation';
@@ -43,6 +44,7 @@ export default function RootLayout({
   return (
     <html lang="zh-CN">
       <body className={openHuninn.className}>
+        <BranchTexture />
         <Analytics mode={'production'} />
         <div>
           <Header />

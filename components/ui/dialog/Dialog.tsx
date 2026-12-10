@@ -6,13 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ReactNode, useContext, useEffect, useRef } from 'react';
 import { MenuToggle } from './MenuToggle';
 
-const DialogContent = ({
-  children,
-  hasHeaderBackground,
-}: {
-  children: ReactNode;
-  hasHeaderBackground: boolean;
-}) => {
+const DialogContent = ({ children }: { children: ReactNode }) => {
   const { isOpen, closeDialog, toggleDialog } = useContext(DialogContext);
   const shouldReduceMotion = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -77,7 +71,7 @@ const DialogContent = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
-              onPointerDown={closeDialog}
+              onClick={closeDialog}
             />
             <motion.div
               ref={panelRef}
@@ -105,25 +99,16 @@ const DialogContent = ({
       <MenuToggle
         ref={triggerRef}
         isOpen={isOpen}
-        hasHeaderBackground={hasHeaderBackground}
         toggle={toggleDialog}
       />
     </div>
   );
 };
 
-export const Dialog = ({
-  children,
-  hasHeaderBackground = false,
-}: {
-  children: ReactNode;
-  hasHeaderBackground?: boolean;
-}) => {
+export const Dialog = ({ children }: { children: ReactNode }) => {
   return (
     <DialogProvider>
-      <DialogContent hasHeaderBackground={hasHeaderBackground}>
-        {children}
-      </DialogContent>
+      <DialogContent>{children}</DialogContent>
     </DialogProvider>
   );
 };

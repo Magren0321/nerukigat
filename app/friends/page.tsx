@@ -16,21 +16,24 @@ const FriendCard = (data: {
 }) => {
   return (
     <Link
-      className="group grid h-full grid-cols-[3.5rem_minmax(0,1fr)] items-start gap-4 rounded-xl bg-zinc-200/45 p-5 transition-colors hover:bg-zinc-200/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 active:translate-y-px motion-reduce:transition-none dark:bg-zinc-800/70 dark:hover:bg-zinc-800 dark:focus-visible:ring-blue-400"
+      className="group grid h-full grid-cols-[2.5rem_minmax(0,1fr)] items-start gap-3 rounded-xl bg-zinc-200/35 p-3 transition-colors hover:bg-zinc-200/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 active:translate-y-px motion-reduce:transition-none dark:bg-zinc-800/35 dark:hover:bg-zinc-800/80 dark:focus-visible:ring-blue-400"
       href={data.link}
     >
-      <div className="relative size-14">
+      <div className="relative size-10">
         <PlaceholderImage
           link={data.avatar}
           alt={data.name}
-          className="size-14 object-cover !left-0 !top-0"
+          className="!left-0 !top-0 size-10 object-cover"
         />
       </div>
       <div className="min-w-0">
-        <div className="font-semibold leading-6 text-zinc-900 transition-colors group-hover:text-blue-600 motion-reduce:transition-none dark:text-zinc-100 dark:group-hover:text-blue-400">
+        <div className="break-words font-semibold leading-5 text-zinc-900 transition-colors group-hover:text-blue-600 motion-reduce:transition-none dark:text-zinc-100 dark:group-hover:text-blue-400">
           {data.name}
         </div>
-        <p className="mt-2 break-words text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+        <p
+          className="mt-0.5 break-words text-sm leading-5 text-zinc-600 sm:[@media(hover:hover)]:group-[:not(:focus-visible)]:line-clamp-2 dark:text-zinc-400"
+          title={data.desc}
+        >
           {data.desc}
         </p>
       </div>
@@ -85,7 +88,7 @@ const AddFriendRead = () => {
 export default function Friends() {
   return (
     <SplitPageContainer>
-      <SplitLayout>
+      <SplitLayout wideContent>
         <SplitSidebar>
           <SplitPageHeading
             label="Friends"
@@ -105,7 +108,7 @@ export default function Friends() {
               暂无友链，快来跟我申请吧
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))]">
               {friendData.map((item) => (
                 <FriendCard key={item.link} {...item} />
               ))}

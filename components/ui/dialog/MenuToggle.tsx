@@ -3,14 +3,13 @@ import * as React from 'react';
 
 type MenuToggleProps = {
   isOpen: boolean;
-  hasHeaderBackground: boolean;
   toggle: () => void;
 };
 
 export const MenuToggle = React.forwardRef<
   HTMLButtonElement,
   MenuToggleProps
->(({ isOpen, hasHeaderBackground, toggle }, ref) => (
+>(({ isOpen, toggle }, ref) => (
   <button
     ref={ref}
     type="button"
@@ -26,16 +25,17 @@ export const MenuToggle = React.forwardRef<
       'hover:text-blue-700 dark:hover:text-blue-300',
       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-bgColor dark:focus-visible:ring-blue-400',
       'active:scale-[0.98] motion-reduce:transition-none',
-      isOpen && 'pointer-events-none opacity-0',
-      hasHeaderBackground
-        ? 'bg-transparent shadow-none ring-0'
-        : 'filter-bg'
+      isOpen && 'pointer-events-none opacity-0'
     )}
   >
     <span
       aria-hidden="true"
+      className="site-header-control-surface filter-bg pointer-events-none absolute inset-0 rounded-full"
+    />
+    <span
+      aria-hidden="true"
       className={clsx(
-        'size-5 shrink-0',
+        'relative size-5 shrink-0',
         isOpen ? 'icon-[tabler--x]' : 'icon-[tabler--menu-2]'
       )}
     />

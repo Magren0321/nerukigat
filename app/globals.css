@@ -12,8 +12,42 @@
 
   html,
   body {
-    @apply relative mx-auto h-full scroll-smooth bg-bgColor text-textColor antialiased;
+    @apply relative mx-auto h-full scroll-smooth text-textColor antialiased;
   }
+
+  html {
+    @apply bg-bgColor;
+  }
+
+  body {
+    isolation: isolate;
+  }
+
+  .site-texture {
+    @apply pointer-events-none fixed inset-0 h-full w-full print:hidden;
+    z-index: -1;
+    color: #637386;
+    mask-image: radial-gradient(
+      ellipse at center,
+      transparent 26%,
+      rgb(0 0 0 / 0.55) 54%,
+      #000 76%
+    );
+  }
+
+  @media (max-width: 639px) {
+    .site-texture {
+      mask-image: linear-gradient(
+        90deg,
+        #000,
+        rgb(0 0 0 / 0.75) 17%,
+        transparent 41% 59%,
+        rgb(0 0 0 / 0.75) 83%,
+        #000
+      );
+    }
+  }
+
   ::-webkit-scrollbar-thumb:horizontal {
     width: 5px;
     background-color: transparent;
@@ -67,9 +101,26 @@
     @apply bg-gradient-to-b from-zinc-50/70 to-white/90 shadow-lg shadow-zinc-800/5  ring-1 ring-zinc-900/5 backdrop-blur-md dark:from-zinc-900/70 dark:to-zinc-800/90 dark:ring-zinc-100/10;
   }
 
+  .site-header-surface {
+    opacity: var(--header-background-opacity, 0);
+  }
+
+  .site-header-control-surface {
+    /* Build up the full-width background before fading the local surface. */
+    opacity: clamp(0, (1 - var(--header-background-opacity, 0)) * 1.25, 1);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+
+    .site-header-surface {
+      opacity: 1;
+    }
+
+    .site-header-control-surface {
+      opacity: 0;
     }
   }
 
@@ -78,6 +129,9 @@
       color-scheme: dark;
       --theme-bg: 210deg 6% 12%;
       --theme-text: 220deg 3% 95%;
+    }
+    .site-texture {
+      color: #a1afbe;
     }
     .timeline-link::after {
       background: rgb(96, 165, 250); /* blue-400 */

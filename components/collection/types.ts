@@ -1,17 +1,12 @@
 export type CollectionKind = 'games' | 'films' | 'books';
-export type CollectionStatus =
-  | 'done'
-  | 'active'
-  | 'casual'
-  | 'paused'
-  | 'retired'
-  | 'planned';
+export type CollectionStatus = 'done' | 'active' | 'planned';
 
 export interface CollectionRecord {
   title: string;
   time?: string;
   status?: CollectionStatus;
-  category?: string;
   meta?: string;
   note?: string;
 }
+
+export type GameCollectionRecord = Omit<CollectionRecord, 'status'>;

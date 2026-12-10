@@ -28,16 +28,23 @@ export function SplitPageContainer({
   );
 }
 
+interface SplitLayoutProps extends HTMLAttributes<HTMLDivElement> {
+  wideContent?: boolean;
+}
+
 export function SplitLayout({
   children,
   className,
+  wideContent = false,
   ...props
-}: HTMLAttributes<HTMLDivElement>) {
+}: SplitLayoutProps) {
   return (
     <div
       className={clsx(
-        // Keep the sidebar aligned with the site header and cap the reading column.
-        'grid grid-cols-1 gap-10 lg:grid-cols-[18rem_minmax(0,48rem)] lg:gap-14 xl:gap-16',
+        'grid grid-cols-1 gap-10 lg:gap-14 xl:gap-16',
+        wideContent
+          ? 'lg:grid-cols-[18rem_minmax(0,1fr)]'
+          : 'lg:grid-cols-[18rem_minmax(0,48rem)]',
         className
       )}
       {...props}

@@ -8,17 +8,9 @@ import {
 import { TimeLine } from '@/components/ui/timeline/TimeLine';
 import { getPostTimeLine } from '@/utils';
 import { useSearchParams } from 'next/navigation';
-import { Suspense, useMemo } from 'react';
+import { useMemo } from 'react';
 
 export default function Archive() {
-  return (
-    <Suspense fallback={null}>
-      <ArchiveContent />
-    </Suspense>
-  );
-}
-
-function ArchiveContent() {
   const searchParams = useSearchParams();
   const tag = searchParams.get('tag') || '';
 

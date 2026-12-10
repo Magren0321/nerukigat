@@ -39,7 +39,7 @@ export const bookRecords = [
   {
     title: '高效能人士的七个习惯',
     time: '2026',
-    status: 'active',
+    status: 'done',
   },
   {
     title: '如何度过这一生',

@@ -6,13 +6,15 @@ import { PageContainer } from './PageContainer';
 export const PostContainer = ({
   children,
   className,
+  animated = true,
 }: {
   children: React.ReactNode;
   className?: string;
+  animated?: boolean;
 }) => {
   return (
     <PageContainer className={clsx('mb-[120px] mt-10 lg:mt-20', className)}>
-      <AnimateContainer>{children}</AnimateContainer>
+      {animated ? <AnimateContainer>{children}</AnimateContainer> : children}
     </PageContainer>
   );
 };

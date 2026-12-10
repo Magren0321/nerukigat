@@ -6,7 +6,10 @@ export default function CollectionLayout({
   children: React.ReactNode;
 }) {
   return (
-    <SplitPageContainer animated={false}>
+    <SplitPageContainer
+      animated={false}
+      className="max-lg:[--split-top-gap:2rem]"
+    >
       {children}
     </SplitPageContainer>
   );

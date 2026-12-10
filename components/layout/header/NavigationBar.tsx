@@ -7,59 +7,15 @@ import { usePathname } from 'next/navigation';
 import React from 'react';
 import { navigationItems } from './navigation';
 
-function matchesPath(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
-
-function isNavigationItemActive(pathname: string, href: string) {
-  if (href === '/') {
-    return pathname === href;
-  }
-
-  return matchesPath(pathname, href);
-}
-
-function NavItem({
-  href,
-  children,
-  hasBackground,
-}: {
-  href: string;
-  children: React.ReactNode;
-  hasBackground: boolean;
-}) {
-  const pathname = usePathname();
-  const isActive = isNavigationItemActive(pathname, href);
-
-  return (
-    <li>
-      <Link
-        href={href}
-        aria-current={isActive ? 'page' : undefined}
-        className={clsx(
-          'relative block whitespace-nowrap px-3 py-2 transition',
-          isActive
-            ? 'text-blue-600 dark:text-blue-400'
-            : 'hover:text-blue-700 dark:hover:text-blue-700'
-        )}
-      >
-        {children}
-        {isActive && !hasBackground && (
-          <motion.span
-            className="absolute inset-x-1 -bottom-px h-px bg-gradient-to-r from-lime-700/0 via-blue-700/70 to-blue-700/0 dark:from-lime-400/0 dark:via-blue-400/40 dark:to-blue-400/0"
-            layoutId="active-nav-item"
-          />
-        )}
-      </Link>
-    </li>
-  );
-}
-
-const Nav = ({
+export const NavigationBar = ({
   className,
-  hasBackground,
   ...props
-}: React.HTMLAttributes<HTMLDivElement> & { hasBackground: boolean }) => {
+}: React.HTMLAttributes<HTMLElement>) => {
+  const pathname = usePathname();
+  const activeIndex = navigationItems.findIndex(
+    ({ href }) =>
+      pathname === href || (href !== '/' && pathname.startsWith(`${href}/`))
+  );
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const radius = useMotionValue(0);
@@ -73,39 +29,73 @@ const Nav = ({
     [mouseX, mouseY, radius]
   );
 
-  const background = useMotionTemplate`radial-gradient(${radius}px circle at ${mouseX}px ${mouseY}px, var(--spotlight-color) 0%, transparent 65%)`;
+  const capsuleGlow = useMotionTemplate`radial-gradient(${radius}px circle at ${mouseX}px ${mouseY}px, var(--spotlight-color) 0%, transparent 65%)`;
+  const toolbarGlow = useMotionTemplate`radial-gradient(ellipse 3.5rem 1.25rem at calc(${mouseX}px + 3.5rem) center, var(--spotlight-color), transparent)`;
 
   return (
     <nav
       onMouseMove={handleMouseMove}
       className={clsx(
-        'group relative transition-all duration-500',
-        'mx-auto w-fit rounded-full',
+        'group relative mx-auto w-fit',
         '[--spotlight-color:rgb(96_165_250_/_0.2)] dark:[--spotlight-color:rgb(96_165_250_/_0.09)]',
         className
       )}
       {...props}
     >
-      <motion.div
-        className="pointer-events-none absolute -inset-px z-10 rounded-full opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background }}
+      <div
         aria-hidden="true"
-      />
+        className="site-header-control-surface filter-bg pointer-events-none absolute inset-0 rounded-full"
+      >
+        <motion.div
+          className="absolute inset-0 rounded-full opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none"
+          style={{ background: capsuleGlow }}
+        />
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-x-14 -inset-y-0.5 motion-reduce:hidden"
+        style={{ opacity: 'var(--header-background-opacity, 0)' }}
+      >
+        <motion.div
+          className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          style={{ background: toolbarGlow }}
+        />
+      </div>
 
-      <ul className="flex bg-transparent px-3 text-sm font-medium text-zinc-800 dark:text-zinc-200 ">
-        {navigationItems.map(({ href, text }) => (
-          <NavItem key={href} href={href} hasBackground={hasBackground}>
-            {text}
-          </NavItem>
+      <ul className="relative mx-3 grid auto-cols-fr grid-flow-col text-center text-sm font-medium text-zinc-800 dark:text-zinc-200">
+        {navigationItems.map(({ href, text }, index) => (
+          <li key={href}>
+            <Link
+              href={href}
+              aria-current={index === activeIndex ? 'page' : undefined}
+              className={clsx(
+                'block whitespace-nowrap rounded-lg px-3 py-2 transition-colors duration-200 motion-reduce:transition-none motion-reduce:hover:bg-blue-500/10 dark:motion-reduce:hover:bg-blue-400/10',
+                index === activeIndex
+                  ? 'text-blue-600 dark:text-blue-400'
+                  : 'hover:text-blue-700 dark:hover:text-blue-300'
+              )}
+            >
+              {text}
+            </Link>
+          </li>
         ))}
       </ul>
+      {activeIndex >= 0 && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-3 bottom-1"
+        >
+          <div
+            className="flex justify-center transition-transform duration-200 ease-out motion-reduce:transition-none"
+            style={{
+              width: `${100 / navigationItems.length}%`,
+              transform: `translateX(${activeIndex * 100}%)`,
+            }}
+          >
+            <span className="h-0.5 w-4 rounded-full bg-blue-600 dark:bg-blue-400" />
+          </div>
+        </div>
+      )}
     </nav>
   );
-};
-
-export const NavigationBar = ({
-  className,
-  hasBackground = false,
-}: React.HTMLAttributes<HTMLDivElement> & { hasBackground?: boolean }) => {
-  return <Nav className={className} hasBackground={hasBackground} />;
 };

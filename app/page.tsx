@@ -10,9 +10,9 @@ export default function Home() {
       <div className="flex min-h-[calc(100dvh-56px)] items-start py-4 sm:py-6 lg:items-center lg:py-4">
         <section
           className={clsx(
-            'grid w-full min-h-[560px] overflow-hidden rounded-2xl ring-1 lg:min-h-[min(640px,calc(100dvh-96px))]',
-            'lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_400px] 2xl:grid-cols-[minmax(0,1fr)_440px]',
-            'bg-white/70 ring-zinc-200/80 dark:bg-zinc-900/65 dark:ring-zinc-700/80'
+            'mx-auto grid min-h-[560px] w-full max-w-6xl overflow-hidden rounded-2xl ring-1 lg:min-h-[min(640px,calc(100dvh-96px))]',
+            'lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_400px]',
+            'bg-white/35 ring-zinc-200/80 dark:bg-zinc-900/35 dark:ring-zinc-700/80'
           )}
         >
           <div className="order-2 flex flex-col justify-center px-7 py-8 sm:px-12 sm:py-14 lg:order-none lg:px-16 lg:py-14 xl:px-20">
@@ -27,7 +27,7 @@ export default function Home() {
             </div>
             <SocialList />
           </div>
-          <div className="order-1 flex min-h-[212px] items-center justify-center bg-zinc-200/45 px-6 py-2.5 sm:min-h-[304px] sm:px-8 sm:py-8 dark:bg-zinc-800/65 lg:order-none lg:min-h-full">
+          <div className="order-1 flex min-h-[212px] items-center justify-center bg-zinc-200/25 px-6 py-2.5 sm:min-h-[304px] sm:px-8 sm:py-8 dark:bg-zinc-800/30 lg:order-none lg:min-h-full">
             <Avatar />
           </div>
         </section>

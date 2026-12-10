@@ -1,5 +1,4 @@
 import { MDXContent } from '@/components/MDXContent';
-import { PostContainer } from '@/components/layout/container/PostContainer';
 import { BackButton } from '@/components/ui/button/BackButton';
 import { PhotoProvider } from '@/components/ui/img/PreviewImage';
 import { PostTree } from '@/components/ui/toc/PostTree';
@@ -11,6 +10,7 @@ import { format, parseISO } from 'date-fns';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { use } from 'react';
+import { ArticleLayout } from './ArticleLayout';
 
 export const generateStaticParams = async () =>
   filterVisiblePosts(allPosts).map((post) => ({
@@ -69,34 +69,29 @@ const PostLayout = (props: { params: Promise<{ slug: string[] }> }) => {
   if (!post) notFound();
 
   return (
-    <PostContainer>
-      <div className="relative grid min-h-[120px] lg:grid-cols-[minmax(0,820px)_240px] lg:justify-center lg:gap-14 xl:gap-16">
-        <div className="w-full min-w-0">
-          <article
-            className={clsx(
-              'prose w-full max-w-full text-zinc-900',
-              'dark:prose-invert dark:text-zinc-200',
-              'prose-code:whitespace-pre-wrap prose-pre:w-full',
-              'prose-th:px-2 prose-td:px-2',
-              'text-sm/7 lg:text-base/8'
-            )}
-          >
-            <PostTitle {...post} />
-            <PhotoProvider>
-              <PostProvider>
-                <MDXContent code={post.body.code} />
-              </PostProvider>
-            </PhotoProvider>
-          </article>
-          <BackButton />
-          {/* <Comment
-            path={'/' + params.slug}
-            serverURL={'https://waline.magren.cc'}
-          /> */}
-        </div>
-        <PostTree />
-      </div>
-    </PostContainer>
+    <ArticleLayout toc={<PostTree />}>
+      <article
+        className={clsx(
+          'prose w-full max-w-full text-zinc-900',
+          'dark:prose-invert dark:text-zinc-200',
+          'prose-code:whitespace-pre-wrap prose-pre:w-full',
+          'prose-th:px-2 prose-td:px-2',
+          'text-sm/7 lg:text-base/8'
+        )}
+      >
+        <PostTitle {...post} />
+        <PhotoProvider>
+          <PostProvider>
+            <MDXContent code={post.body.code} />
+          </PostProvider>
+        </PhotoProvider>
+      </article>
+      <BackButton />
+      {/* <Comment
+        path={'/' + params.slug}
+        serverURL={'https://waline.magren.cc'}
+      /> */}
+    </ArticleLayout>
   );
 };
 

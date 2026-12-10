@@ -1,21 +1,9 @@
-'use client';
-
 import clsx from 'clsx';
-import { useMemo, useState } from 'react';
 import type {
   CollectionKind,
   CollectionRecord,
   CollectionStatus,
 } from './types';
-
-const statusStyles: Record<CollectionStatus, string> = {
-  done: 'text-zinc-600 dark:text-zinc-400',
-  active: 'text-blue-700 dark:text-blue-300',
-  casual: 'text-blue-700 dark:text-blue-300',
-  paused: 'text-zinc-600 dark:text-zinc-400',
-  retired: 'text-zinc-600 dark:text-zinc-400',
-  planned: 'text-zinc-600 dark:text-zinc-400',
-};
 
 interface RecordGroup {
   key: string;
@@ -23,15 +11,11 @@ interface RecordGroup {
   records: CollectionRecord[];
 }
 
-function groupRecords(
-  records: CollectionRecord[],
-  kind: CollectionKind
-): RecordGroup[] {
+function groupRecords(records: CollectionRecord[]): RecordGroup[] {
   const groups = new Map<string, RecordGroup>();
 
   records.forEach((record) => {
-    const rawLabel =
-      kind === 'games' ? record.category || '其他' : record.time || '待定';
+    const rawLabel = record.time || '待定';
     const label = rawLabel === '待定' ? '计划清单' : rawLabel;
     const existingGroup = groups.get(rawLabel);
 
@@ -47,79 +31,111 @@ function groupRecords(
     });
   });
 
-  if (kind === 'games') {
-    const otherGroup = groups.get('其他');
-
-    if (otherGroup) {
-      groups.delete('其他');
-      groups.set('其他', otherGroup);
-    }
-  }
-
   return Array.from(groups.values());
-}
-
-function matchesQuery(
-  record: CollectionRecord,
-  query: string,
-  statusLabels: Partial<Record<CollectionStatus, string>>
-) {
-  if (!query) {
-    return true;
-  }
-
-  return [
-    record.title,
-    record.category,
-    record.meta,
-    record.note,
-    record.time,
-    record.status ? statusLabels[record.status] : undefined,
-  ].some((value) => value?.toLocaleLowerCase().includes(query));
 }
 
 function RecordItem({
   record,
   statusLabels,
+  flat,
 }: {
   record: CollectionRecord;
-  statusLabels: Partial<Record<CollectionStatus, string>>;
+  statusLabels?: Partial<Record<CollectionStatus, string>>;
+  flat: boolean;
 }) {
+  const statusLabel = record.status && statusLabels?.[record.status];
+  const Title = flat ? 'h3' : 'h4';
+  const details = flat
+    ? record.note
+    : [record.meta, record.note].filter(Boolean).join(' / ');
+
   return (
-    <li className="group grid min-h-[76px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-xl px-4 py-3 transition-colors duration-200 hover:bg-zinc-100/80 motion-reduce:transition-none sm:px-5 dark:hover:bg-zinc-800/65">
+    <li
+      className={clsx(
+        'grid items-center border-b border-zinc-200/80 dark:border-zinc-800/80',
+        statusLabels && 'grid-cols-[minmax(0,1fr)_auto] gap-3 lg:gap-4',
+        flat
+          ? 'min-h-14 gap-x-3 gap-y-0.5 py-2.5 md:grid-cols-[minmax(0,1fr)_auto] lg:min-h-16'
+          : 'min-h-12 py-2 motion-reduce:transition-none lg:min-h-[76px] lg:rounded-xl lg:border-0 lg:px-5 lg:py-3 lg:transition-colors lg:duration-200 lg:hover:bg-zinc-100/55 dark:lg:hover:bg-zinc-800/50'
+      )}
+    >
       <div className="min-w-0">
-        <h4 className="text-[15px] font-semibold leading-6 text-zinc-900 transition-colors duration-200 group-hover:text-blue-700 motion-reduce:transition-none dark:text-zinc-100 dark:group-hover:text-blue-300">
+        <Title
+          className={clsx(
+            'break-words font-semibold leading-6 text-zinc-900 dark:text-zinc-100',
+            flat ? 'text-base lg:text-[17px]' : 'text-[15px]'
+          )}
+        >
           {record.title}
-        </h4>
-        {(record.meta || record.note) && (
-          <p className="mt-0.5 truncate text-xs leading-5 text-zinc-600 dark:text-zinc-400">
-            {[record.meta, record.note].filter(Boolean).join(' / ')}
+        </Title>
+        {details && (
+          <p className="mt-0.5 break-words text-xs leading-5 text-zinc-600 dark:text-zinc-400">
+            {details}
           </p>
         )}
       </div>
 
-      <div className="flex min-w-[5.5rem] flex-col items-end gap-1.5 text-right">
-        {record.status ? (
+      {flat && record.meta && (
+        <p className="flex min-w-0 items-center gap-1.5 text-xs leading-5 text-zinc-600 md:justify-self-end dark:text-zinc-400">
           <span
-            className={clsx('text-xs font-medium', statusStyles[record.status])}
-          >
-            {statusLabels[record.status] ?? '未记录'}
-          </span>
-        ) : (
-          <span className="text-xs text-zinc-600 dark:text-zinc-400">
-            未记录
-          </span>
-        )}
-      </div>
+            aria-hidden="true"
+            className={clsx(
+              'size-3.5 shrink-0',
+              record.meta.startsWith('PC')
+                ? 'icon-[ph--desktop]'
+                : 'icon-[ph--game-controller]'
+            )}
+          />
+          {record.meta}
+        </p>
+      )}
+
+      {statusLabels && (
+        <span
+          className={clsx(
+            'whitespace-nowrap text-right text-xs font-medium',
+            record.status === 'active'
+              ? 'text-blue-700 dark:text-blue-300'
+              : 'text-zinc-600 dark:text-zinc-400'
+          )}
+        >
+          {statusLabel ?? '未记录'}
+        </span>
+      )}
     </li>
   );
 }
 
-const unitLabels: Record<CollectionKind, string> = {
-  books: '本',
-  films: '部',
-  games: '款',
-};
+function RecordGrid({
+  records,
+  statusLabels,
+  flat = false,
+}: {
+  records: CollectionRecord[];
+  statusLabels?: Partial<Record<CollectionStatus, string>>;
+  flat?: boolean;
+}) {
+  return (
+    <ul
+      role="list"
+      className={clsx(
+        'grid md:grid-cols-2 md:gap-x-8',
+        flat
+          ? 'pt-1 lg:gap-x-10 lg:pt-2'
+          : 'lg:gap-1 lg:rounded-2xl lg:bg-white/35 lg:p-2 lg:ring-1 lg:ring-zinc-200/75 dark:lg:bg-zinc-900/30 dark:lg:ring-zinc-800'
+      )}
+    >
+      {records.map((record) => (
+        <RecordItem
+          key={`${record.title}-${record.meta ?? record.time ?? 'record'}`}
+          record={record}
+          statusLabels={statusLabels}
+          flat={flat}
+        />
+      ))}
+    </ul>
+  );
+}
 
 export function CollectionRecordList({
   kind,
@@ -128,25 +144,11 @@ export function CollectionRecordList({
 }: {
   kind: CollectionKind;
   records: CollectionRecord[];
-  statusLabels: Partial<Record<CollectionStatus, string>>;
+  statusLabels?: Partial<Record<CollectionStatus, string>>;
 }) {
-  const [query, setQuery] = useState('');
-  const normalizedQuery = query.trim().toLocaleLowerCase();
-  const filteredRecords = useMemo(
-    () =>
-      records.filter((record) =>
-        matchesQuery(record, normalizedQuery, statusLabels)
-      ),
-    [normalizedQuery, records, statusLabels]
-  );
-  const groups = useMemo(
-    () => groupRecords(filteredRecords, kind),
-    [filteredRecords, kind]
-  );
-
   if (records.length === 0) {
     return (
-      <div className="mt-8 rounded-2xl bg-white/55 px-6 py-20 text-center ring-1 ring-zinc-200/80 dark:bg-zinc-900/45 dark:ring-zinc-800">
+      <div className="mt-5 rounded-2xl bg-white/35 px-6 py-12 text-center ring-1 ring-zinc-200/80 lg:mt-7 lg:py-20 dark:bg-zinc-900/30 dark:ring-zinc-800">
         <span
           aria-hidden="true"
           className="icon-[ph--tray] mx-auto block size-7 text-zinc-400"
@@ -158,83 +160,29 @@ export function CollectionRecordList({
     );
   }
 
+  if (kind === 'games') {
+    return <RecordGrid records={records} flat />;
+  }
+
+  const groups = groupRecords(records);
+  const unitLabel = kind === 'books' ? '本' : '部';
+
   return (
-    <div className="pt-7">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <label className="relative block w-full sm:max-w-sm">
-          <span className="sr-only">搜索收藏</span>
-          <span
-            aria-hidden="true"
-            className="icon-[ph--magnifying-glass] pointer-events-none absolute left-4 top-1/2 size-[18px] -translate-y-1/2 text-zinc-400"
-          />
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="搜索收藏"
-            className="h-11 w-full rounded-xl bg-white/65 pl-11 pr-11 text-sm text-zinc-900 ring-1 ring-inset ring-zinc-200 transition-shadow placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-600 motion-reduce:transition-none dark:bg-zinc-900/55 dark:text-zinc-100 dark:ring-zinc-800 dark:placeholder:text-zinc-400 dark:focus:ring-blue-400"
-          />
-          {query && (
-            <button
-              type="button"
-              aria-label="清除搜索"
-              onClick={() => setQuery('')}
-              className="absolute right-2 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-zinc-600 transition-colors dark:text-zinc-400 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 active:translate-y-[calc(-50%+1px)] motion-reduce:transition-none dark:hover:bg-zinc-800 dark:hover:text-zinc-100 dark:focus-visible:ring-blue-400"
-            >
-              <span aria-hidden="true" className="icon-[ph--x] size-4" />
-            </button>
-          )}
-        </label>
+    <div className="space-y-8 pt-5 sm:space-y-9 lg:space-y-10 lg:pt-7">
+      {groups.map((group) => (
+        <section key={group.key}>
+          <div className="mb-2 flex items-baseline gap-3 lg:mb-3 lg:px-1">
+            <h3 className="text-lg font-bold tracking-tight text-zinc-900 lg:text-xl dark:text-zinc-100">
+              {group.label}
+            </h3>
+            <span className="font-mono text-xs tabular-nums text-zinc-600 dark:text-zinc-400">
+              {group.records.length} {unitLabel}
+            </span>
+          </div>
 
-        <p
-          aria-live="polite"
-          className="text-sm text-zinc-600 dark:text-zinc-400"
-        >
-          {normalizedQuery
-            ? `找到 ${filteredRecords.length} 项`
-            : `${groups.length} 组收藏`}
-        </p>
-      </div>
-
-      {filteredRecords.length === 0 ? (
-        <div className="mt-8 rounded-2xl bg-white/55 px-6 py-20 text-center ring-1 ring-zinc-200/80 dark:bg-zinc-900/45 dark:ring-zinc-800">
-          <span
-            aria-hidden="true"
-            className="icon-[ph--magnifying-glass] mx-auto block size-7 text-zinc-400"
-          />
-          <p className="mt-3 text-sm font-medium text-zinc-700 dark:text-zinc-300">
-            没有找到相关收藏
-          </p>
-          <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
-            换一个名称、年份或状态试试。
-          </p>
-        </div>
-      ) : (
-        <div className="mt-9 space-y-10">
-          {groups.map((group, groupIndex) => (
-            <section key={`${group.key}-${groupIndex}`}>
-              <div className="mb-3 flex items-baseline gap-3 px-1">
-                <h3 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-                  {group.label}
-                </h3>
-                <span className="font-mono text-xs tabular-nums text-zinc-600 dark:text-zinc-400">
-                  {group.records.length} {unitLabels[kind]}
-                </span>
-              </div>
-
-              <ul className="grid gap-1 rounded-2xl bg-white/60 p-2 ring-1 ring-zinc-200/75 sm:grid-cols-2 dark:bg-zinc-900/45 dark:ring-zinc-800">
-                {group.records.map((record) => (
-                  <RecordItem
-                    key={`${record.title}-${record.meta ?? record.time ?? 'record'}`}
-                    record={record}
-                    statusLabels={statusLabels}
-                  />
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-      )}
+          <RecordGrid records={group.records} statusLabels={statusLabels} />
+        </section>
+      ))}
     </div>
   );
 }

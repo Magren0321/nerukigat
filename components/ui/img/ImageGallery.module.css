@@ -1,0 +1,82 @@
+.gallery {
+  --photo-height: min(64cqw, 22rem);
+  position: relative;
+  container-type: inline-size;
+}
+
+.viewport {
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.edge {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: var(--photo-height);
+  pointer-events: none;
+}
+
+.leadingEdge {
+  --fade-direction: to right;
+  --fade-position: left;
+  left: 0;
+}
+
+.trailingEdge {
+  --fade-direction: to left;
+  --fade-position: right;
+  right: 0;
+}
+
+.edge[data-scrollable='true'] {
+  background-image: linear-gradient(
+    var(--fade-direction),
+    hsl(var(--theme-bg) / 0.74),
+    hsl(var(--theme-bg) / 0.42) 55%,
+    hsl(var(--theme-bg) / 0)
+  );
+  background-position: var(--fade-position);
+  background-repeat: no-repeat;
+  background-size: 2.25rem 100%;
+}
+
+/* MDX wraps Markdown images in paragraphs and can insert hard line breaks. */
+.track > p {
+  display: contents;
+}
+
+.track > p > br {
+  display: none;
+}
+
+.track > :not(p),
+.track > p > :not(br) {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.track [data-image-frame] {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.track img {
+  width: auto;
+  max-width: none;
+  height: var(--photo-height);
+  margin-inline: 0;
+}
+
+.track [data-image-caption] {
+  margin: 0.25rem 0 0;
+  contain: inline-size;
+  overflow-wrap: anywhere;
+}

@@ -36,10 +36,7 @@ export function CollectionTabs({ activeKind }: { activeKind: CollectionKind }) {
 
   return (
     <nav aria-label="收藏分类">
-      <p className="mb-3 text-xs font-medium text-zinc-600 dark:text-zinc-400">
-        切换收藏
-      </p>
-      <ul className="grid w-full grid-cols-3 gap-1 rounded-xl bg-zinc-200/65 p-1 dark:bg-zinc-800/70">
+      <ul className="grid w-full grid-cols-3 gap-1 rounded-xl bg-zinc-200/35 p-1 dark:bg-zinc-800/35">
         {tabs.map((tab) => {
           const isActive = activeKind === tab.kind;
 
@@ -49,7 +46,7 @@ export function CollectionTabs({ activeKind }: { activeKind: CollectionKind }) {
                 href={tab.href}
                 aria-current={isActive ? 'page' : undefined}
                 className={clsx(
-                  'relative isolate inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold',
+                  'relative isolate inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-2 text-sm font-semibold lg:min-h-10 lg:px-3',
                   'transition-colors duration-200 active:translate-y-px motion-reduce:transition-none',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-200 dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-zinc-800',
                   isActive
@@ -61,7 +58,7 @@ export function CollectionTabs({ activeKind }: { activeKind: CollectionKind }) {
                   <motion.span
                     layoutId="collection-active-tab"
                     aria-hidden="true"
-                    className="absolute inset-0 -z-10 rounded-lg bg-white shadow-sm shadow-zinc-400/10 ring-1 ring-zinc-300/60 dark:bg-zinc-900 dark:shadow-none dark:ring-zinc-700"
+                    className="pointer-events-none absolute inset-0 -z-10 rounded-lg bg-white shadow-sm shadow-zinc-400/10 ring-1 ring-zinc-300/60 dark:bg-zinc-900 dark:shadow-none dark:ring-zinc-700"
                     transition={
                       reduceMotion
                         ? { duration: 0 }
