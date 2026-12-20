@@ -1,0 +1,28 @@
+.layout {
+  @apply relative grid min-h-[120px] grid-cols-1;
+}
+
+@screen lg {
+  .layout {
+    --toc-width: 240px;
+    --toc-gap: theme(spacing.14);
+    --article-width: min(820px, 100% - var(--toc-width) - var(--toc-gap));
+
+    justify-content: center;
+    column-gap: var(--toc-gap);
+    grid-template-columns: var(--article-width);
+    grid-auto-flow: column;
+    grid-auto-columns: var(--toc-width);
+  }
+
+  /* PostTree 挂载前，用正文中的有效标题预判目录，避免正文横向跳动。 */
+  .layout:has(article :is(h1, h2, h3)[id]:not([id=''])) {
+    grid-template-columns: var(--article-width) var(--toc-width);
+  }
+}
+
+@screen xl {
+  .layout {
+    --toc-gap: theme(spacing.16);
+  }
+}

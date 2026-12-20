@@ -1,5 +1,6 @@
 import { PostContainer } from '@/components/layout/container/PostContainer';
 import type { ReactNode } from 'react';
+import styles from './ArticleLayout.module.css';
 
 export function ArticleLayout({
   children,
@@ -12,7 +13,7 @@ export function ArticleLayout({
 }) {
   return (
     <PostContainer animated={animated}>
-      <div className="relative grid min-h-[120px] lg:grid-cols-[minmax(0,820px)_240px] lg:justify-center lg:gap-14 xl:gap-16">
+      <div className={styles.layout}>
         <div className="w-full min-w-0">{children}</div>
         {toc}
       </div>

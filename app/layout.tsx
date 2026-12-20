@@ -1,5 +1,6 @@
 import { BranchTexture } from '@/components/layout/BranchTexture';
 import { Header } from '@/components/layout/header/Header';
+import { blog, getShareMetadata } from '@/utils/metadata';
 import { Analytics } from '@vercel/analytics/react';
 import { Agentation } from 'agentation';
 import type { Metadata } from 'next';
@@ -26,12 +27,12 @@ const openHuninn = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Magren's Blog",
-  description: '不为繁华易匠心',
+  metadataBase: new URL(blog.url),
+  ...getShareMetadata(),
   alternates: {
-    canonical: 'https://magren.cc',
+    canonical: './',
     types: {
-      'application/rss+xml': [{ url: 'feed.xml', title: 'RSS' }],
+      'application/rss+xml': [{ url: '/feed.xml', title: 'RSS' }],
     },
   },
 };

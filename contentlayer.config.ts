@@ -12,6 +12,7 @@ export const Post = defineDocumentType(() => ({
     slug: { type: 'string', required: true },
     tags: { type: 'list', required: true, of: { type: 'string' } },
     description: { type: 'string', required: false },
+    ogImage: { type: 'string', required: false },
     draft: { type: 'boolean', required: false, defaultValue: false },
     top: { type: 'boolean', required: false, defaultValue: false },
   },

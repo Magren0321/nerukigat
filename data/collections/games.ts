@@ -93,7 +93,10 @@ export const gameRecords = [
     title: '荒野大镖客：救赎 2',
     meta: 'PC Steam',
   },
-
+  {
+    title: '影之刃零',
+    meta: 'PC Steam',
+  },
   // RPG
   {
     title: '艾尔登法环',

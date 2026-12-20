@@ -5,6 +5,11 @@ import type { CollectionRecord } from '@/components/collection/types';
 
 export const filmRecords = [
   {
+    title: '悠长假期',
+    time: '2026',
+    status: 'done',
+  },
+  {
     title: '怦然心动',
     time: '2026',
     status: 'done',

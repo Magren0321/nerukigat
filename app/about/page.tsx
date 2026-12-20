@@ -58,7 +58,7 @@ export default function About() {
         </span>
         <br></br>
         <span>
-          生于千禧（2000年），本科毕业后就出来打工，已成为资深社畜，社恐 & INTJ，现在 <del>北京</del> <del>南京</del> 又回北京了，在某厂做前端开发，辛苦搬砖中。
+          生于千禧（2000年），本科毕业后就出来打工，已成为资深社畜，社恐 & INTJ，现在 <del>北京</del> <del>南京</del> 又回北京了，在某厂做软件开发工程师，辛苦搬砖中。
         </span>
         <br></br>
         <span>生活简单无趣，尚未脱离低级趣味。</span>
@@ -71,7 +71,7 @@ export default function About() {
           <del>同时喜欢折腾点别的，偶尔学习 Swift, Android, React Native, Go ...</del> 有 AI 了，大人时代变了！
         </span>
         <br></br>
-        <span>总是在自己折腾没用的 & 不有趣的玩具并自娱自乐。</span>
+        <span>总是在折腾乱七八糟的事情并自娱自乐。</span>
         <br></br><br></br>        
         <span>
           <Link href="/posts" target="_blank">这里</Link> 持续用于记录我的生活、工作和思考

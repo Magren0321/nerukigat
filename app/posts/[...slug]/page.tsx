@@ -4,6 +4,7 @@ import { PhotoProvider } from '@/components/ui/img/PreviewImage';
 import { PostTree } from '@/components/ui/toc/PostTree';
 import { PostProvider } from '@/providers/post/PostProvider';
 import { filterVisiblePosts, findVisiblePostByFlattenedPath } from '@/utils';
+import { getShareMetadata } from '@/utils/metadata';
 import clsx from 'clsx';
 import { allPosts } from 'contentlayer2/generated';
 import { format, parseISO } from 'date-fns';
@@ -11,6 +12,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { use } from 'react';
 import { ArticleLayout } from './ArticleLayout';
+
+// Unknown slugs and drafts should return 404 before the site card is sent.
+export const dynamicParams = false;
 
 export const generateStaticParams = async () =>
   filterVisiblePosts(allPosts).map((post) => ({
@@ -24,11 +28,7 @@ export const generateMetadata = async (props: {
   const slugPath = params.slug.join('/');
   const post = findVisiblePostByFlattenedPath(allPosts, slugPath);
   if (!post) notFound();
-  return {
-    title: post.title,
-    description: post.description,
-    date: post.date,
-  };
+  return getShareMetadata(post);
 };
 
 const PostTitle = ({

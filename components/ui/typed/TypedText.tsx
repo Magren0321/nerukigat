@@ -7,10 +7,9 @@ import Typed from 'typed.js';
 const introduction = [
   '我是一个软件开发工程师',
   '也是一个游戏玩家',
-  '总是在瞎折腾',
-  '背着相机到处乱跑',
-  '喜欢做些没用也不有趣的东西',
-  '想成为一个有趣的人',
+  '在努力成为一个有趣的人',
+  '是的，我什么都不会',
+  '让该来的来',
 ];
 
 export function TypedText() {
