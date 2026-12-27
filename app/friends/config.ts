@@ -132,6 +132,12 @@ const friendData: FriendItem[] = [
     link: 'https://nemo.cool/',
     desc: '还没想好',
     avatar: 'https://image.nemo.cool/i/6e904aa0bf5c.webp'
+  },
+  {
+    name: 'Ranzeplay’s Blog',
+    link: 'https://ranzeplay.space',
+    desc: '仰观宇宙之大。',
+    avatar: 'https://ranzeplay.space/upload/69068007.png'
   }
 ];
 
