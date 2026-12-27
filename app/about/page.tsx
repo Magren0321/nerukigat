@@ -58,7 +58,7 @@ export default function About() {
         </span>
         <br></br>
         <span>
-          生于千禧（2000年），本科毕业后就出来打工，已成为资深社畜，社恐 & INTJ，现在 <del>北京</del> <del>南京</del> 又回北京了，在某厂做软件开发工程师，辛苦搬砖中。
+          生于千禧（2000年），本科毕业后就出来打工，已成为资深社畜，社恐 & <del>INTJ</del> 变 INFJ 了，现在 <del>北京</del> <del>南京</del> 又回北京了，在某厂做软件开发工程师，辛苦搬砖中。
         </span>
         <br></br>
         <span>生活简单无趣，尚未脱离低级趣味。</span>
