@@ -9,7 +9,6 @@ export function Avatar() {
   return (
     <motion.div
       transition={{ duration: shouldReduceMotion ? 0 : 0.65, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={shouldReduceMotion ? undefined : { rotate: 360 }}
       className="size-48 sm:size-60 lg:size-[300px] 2xl:size-[336px]"
     >
       <Image
